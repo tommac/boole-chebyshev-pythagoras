@@ -1,0 +1,6 @@
+$ python3 anc/verify.py
+[PASS] 1. Exact rational composition, Boole-Chebyshev squaring, and defect amplification verified.
+[PASS] 2. Rational coprime parity invariance and single-instance ghost elimination verified.
+[PASS] 3. Exact strict triangle-inequality window alpha in [1, 2) verified across E_0..E_10.
+[PASS] 4. All Choice-free (ZF) independence counterexamples verified.
+ALL CHECKS PASSED.

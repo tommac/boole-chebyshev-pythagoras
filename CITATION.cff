@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Dynamical defect rigidity under the Boole–Chebyshev doubling map, dyadic ghost geometries, and an altitude-free proof of the Pythagorean theorem"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/boole-chebyshev-pythagoras"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24940754"
+keywords:
+  - "Pythagorean theorem"
+  - "Boole–Chebyshev rational map"
+  - "functional equation without regularity"
+  - "dyadic ghost solutions"
+  - "Hilbert neutral plane"
+  - "altitude-free and area-free proof"
+preferred-citation:
+  type: generic
+  title: "Dynamical defect rigidity under the Boole–Chebyshev doubling map, dyadic ghost geometries, and an altitude-free proof of the Pythagorean theorem"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.24940754"

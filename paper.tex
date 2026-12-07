@@ -1,0 +1,356 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
+\emergencystretch=1.5em
+
+\title[Boole--Chebyshev defect rigidity and the Pythagorean theorem]{Dynamical defect rigidity under the Boole--Chebyshev doubling map, dyadic ghost geometries, and an altitude-free proof of the Pythagorean theorem}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\subjclass[2020]{51M04, 39B22, 37F10, 51F20}
+\keywords{Pythagorean theorem, Boole--Chebyshev rational map, functional equation without regularity, dyadic ghost solutions, Hilbert neutral plane, altitude-free and area-free proof}
+
+\begin{document}
+
+\begin{abstract}
+Let $\varphi(u) = H(1, u)$ denote the hypotenuse length of a right triangle with legs $(1, u)$ in an Archimedean Hilbert plane satisfying Playfair's parallel postulate. Without dropping an altitude to any hypotenuse, introducing any notion of area, drawing any circle, invoking trigonometric functions, leaving two dimensions, or assuming continuity or monotonicity of $\varphi$, an elementary five-point rectangle construction yields $\varphi(u)\varphi(v) = (1 - uv)\varphi((u+v)/(1-uv))$ for all $u, v > 0$ with $uv < 1$. Setting $v = u \in (0, 1)$ and combining with leg-swap symmetry shows that the normalized Pythagorean quotient $Q(u) = \varphi(u)^2/(1 + u^2)$ obeys the exact squaring law $Q(T(u)) = Q(u)^2$ for all $u \neq 1$ under the Boole--Chebyshev doubling map $T(u) = 2u/|1 - u^2|$. Assuming zero regularity on $\varphi : (0, \infty) \to (0, \infty)$, we classify all solutions of leg-swap symmetry, sub-unit doubling, and coarse ratio boundedness: $\varphi(u) = \sqrt{1 + u^2}$ holds unconditionally outside the countable preimage tree $E = \bigcup_{k \ge 0} T^{-k}(\{1\})$, while on $E$ the complete solution space is a one-parameter family of dyadic ghost functions $\{\varphi_\alpha\}_{\alpha > 0}$, which satisfy the strict triangle inequality $\max(1, u) < \varphi_\alpha(u) < 1 + u$ everywhere if and only if $1 \le \alpha < 2$. A single asymmetric instance $(u, v) = (1, 1/2)$ eliminates every ghost $\alpha \neq 1$ via coprime parity invariants of $T$-orbits, forcing $a^2 + b^2 = c^2$. Explicit Choice-free ($\mathrm{ZF}$) counterexamples establish the strict mutual independence of all four hypotheses.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Proofs of the Pythagorean theorem $a^2 + b^2 = c^2$ traditionally fall into two families~\cite{Loomis}. The \emph{area-dissection} family (Euclid~I.47, the Zhou~Bi dissection, lattice-point and polygon-area arguments) defines planar area and equates decompositions of squares or polygons built on the sides of a right triangle. The \emph{similar-triangle} family (Euclid~VI.31 and Loomis's ``algebraic'' proofs) avoids area by dropping the perpendicular altitude from the right-angle vertex to the hypotenuse, dividing a right triangle of legs $(a, b)$ and hypotenuse $c$ into two smaller right triangles similar to the original so that $a^2/c + b^2/c = c$. Variants that avoid explicit altitudes either invoke circles and secant proportions $(c - b)(c + b) = a^2$, pass to three-dimensional space to gain associativity $(a \circ b) \circ c = a \circ (b \circ c)$ together with continuity, monotonicity, and altitude symmetry as in Berrone~\cite{Berrone} and Ger~\cite{Ger}, or employ trigonometric identities and infinite geometric series as in Zimba~\cite{Zimba} and Jackson and Johnson~\cite{JacksonJohnson}.
+
+A natural foundational question remains: \emph{in a purely two-dimensional Archimedean Hilbert plane with Playfair's parallel postulate, can one deduce $a^2 + b^2 = c^2$ from pure segment lengths without ever dropping an altitude to any hypotenuse, without any notion of area, without circles, and without trigonometric functions---and, at the functional-equation level, without assuming continuity, monotonicity, or measurability of the normalized hypotenuse function $\varphi(u) := H(1, u)$?}
+
+Notice why Loomis's proportion method appears blocked once altitudes to hypotenuses and circles are forbidden: similarity proportions only equate side ratios between \emph{similar} right triangles, leaving $\varphi(u) = H(1, u)$ completely undetermined across distinct aspect ratios $u > 0$. In this paper we overcome that barrier dynamically. A five-point sub-unit rectangle construction inside a single quadrant (Proposition~\ref{prop:five-point}) couples two \emph{non-similar} right triangles through the functional identity
+\begin{equation}\label{eq:sub-unit-comp}
+  \varphi(u)\,\varphi(v) = (1 - uv)\,\varphi\!\left(\frac{u + v}{1 - uv}\right) \qquad \forall u, v > 0 \text{ with } uv < 1.
+\end{equation}
+On the diagonal $v = u \in (0, 1)$, equation~\eqref{eq:sub-unit-comp} relates the aspect ratio $u$ to $\frac{2u}{1 - u^2}$. Combining with reciprocal leg-swap symmetry $\varphi(1/u) = u^{-1}\varphi(u)$ introduces the rational \emph{Boole--Chebyshev doubling map} (cf.~Boole~\cite{Boole})
+\begin{equation}\label{eq:T-def}
+  T : (0, \infty) \setminus \{1\} \longrightarrow (0, \infty), \qquad T(u) := \frac{2u}{|1 - u^2|}.
+\end{equation}
+Define the countable \emph{dyadic preimage tree} of the singular point $1$ by
+\begin{equation}\label{eq:E-def}
+  E := \bigcup_{k=0}^{\infty} E_k, \qquad E_0 := \{1\}, \qquad E_k := T^{-1}(E_{k-1}) \subset (0, \infty) \setminus \{1\} \quad (k \ge 1).
+\end{equation}
+Because $1 \notin \operatorname{dom}(T)$, the levels $E_k$ ($k \ge 0$) are pairwise disjoint, and each $E_k$ has cardinality $2^k$. Our first main result classifies \emph{all} functions $\varphi : (0, \infty) \to (0, \infty)$---with zero regularity hypotheses---that satisfy reciprocal symmetry, sub-unit doubling, and a coarse polynomial-ratio bound, uncovering an unexpected one-parameter family of ``dyadic ghost'' models on $[1, 2)$ that obey the strict geometric triangle inequality everywhere.
+
+\begin{theorem}[Unregularized classification and dyadic ghost family]\label{thm:classification}
+Let $\varphi : (0, \infty) \to (0, \infty)$ be an arbitrary function (with no continuity, monotonicity, or measurability assumed), and define its \emph{Pythagorean quotient} and \emph{additive Pythagorean defect} by
+\[
+  Q(u) := \frac{\varphi(u)^2}{1 + u^2}, \qquad \Delta(u) := \varphi(u)^2 - (1 + u^2) \qquad (u > 0).
+\]
+Consider the following three conditions:
+\begin{enumerate}
+  \item[\textup{(R1)}] \emph{Reciprocal (leg-swap) symmetry:} $\varphi(1/u) = u^{-1}\varphi(u)$ for all $u > 0$.
+  \item[\textup{(R2)}] \emph{Sub-unit doubling law:} $\varphi(u)^2 = (1 - u^2)\,\varphi\bigl(\frac{2u}{1 - u^2}\bigr)$ for all $u \in (0, 1)$.
+  \item[\textup{(R3)}] \emph{Coarse ratio boundedness:} there exist constants $0 < \varepsilon \le M < \infty$ such that $\varepsilon \le Q(u) \le M$ for all $u > 0$ (in particular, $\max(1, u) \le \varphi(u) \le 1 + u$ satisfies~\textup{(R3)} with $\varepsilon = 1/2$ and $M = 2$).
+\end{enumerate}
+Then:
+\begin{enumerate}
+  \item \emph{Exact defect squaring:} Conditions~\textup{(R1)} and~\textup{(R2)} hold simultaneously if and only if $Q(1/u) = Q(u)$ for all $u > 0$ and
+  \begin{equation}\label{eq:Q-squaring}
+    Q\bigl(T(u)\bigr) = Q(u)^2, \qquad
+    \Delta\bigl(T(u)\bigr) = \frac{1 + T(u)^2}{(1 + u^2)^2}\bigl(\varphi(u)^2 + 1 + u^2\bigr)\Delta(u)
+  \end{equation}
+  for all $u \in (0, \infty) \setminus \{1\}$.
+  \item \emph{Complete solution space under~\textup{(R1)}--\textup{(R3)}:} A function $\varphi : (0, \infty) \to (0, \infty)$ satisfies~\textup{(R1)}--\textup{(R3)} if and only if $\varphi = \varphi_\alpha$ for some unique parameter $\alpha = \frac{1}{2}\varphi(1)^2 \in (0, \infty)$, where
+  \begin{equation}\label{eq:ghost-def}
+    \varphi_\alpha(u) := \begin{cases}
+      \sqrt{1 + u^2}, & u \in (0, \infty) \setminus E, \\
+      \alpha^{2^{-(k+1)}}\sqrt{1 + u^2}, & u \in E_k \;\; (k \ge 0).
+    \end{cases}
+  \end{equation}
+  Moreover, $\mathbb{Q}^+ \cap E = \{1\}$, so $\varphi(q) = \sqrt{1 + q^2}$ holds unconditionally for every positive rational $q \in \mathbb{Q}^+ \setminus \{1\}$.
+  \item \emph{Exact strict triangle-inequality window:} Among $\{\varphi_\alpha\}_{\alpha > 0}$, the strict geometric triangle inequality $\max(1, u) < \varphi_\alpha(u) < 1 + u$ holds for \emph{all} $u > 0$ if and only if $1 \le \alpha < 2$.
+  \item \emph{Single-instance elimination of ghosts:} If $\varphi$ satisfies~\textup{(R1)}--\textup{(R3)} together with the single asymmetric composition identity
+  \begin{equation}\label{eq:single-instance}
+    \varphi(1)\,\varphi(1/2) = \tfrac{1}{2}\,\varphi(3),
+  \end{equation}
+  then $\alpha = 1$, forcing $\varphi(u) = \sqrt{1 + u^2}$ identically on $(0, \infty)$.
+\end{enumerate}
+\end{theorem}
+
+Every one of the four hypotheses~(R1), (R2), (R3), and~\eqref{eq:single-instance} in Theorem~\ref{thm:classification}(4) is strictly necessary, and we construct explicit Choice-free ($\mathrm{ZF}$) counterexamples for all four.
+
+\begin{proposition}[Choice-free mutual independence of~(R1), (R2), (R3), and~\eqref{eq:single-instance}]\label{prop:independence}
+Working purely in $\mathrm{ZF}$ (without the Axiom of Choice):
+\begin{enumerate}
+  \item \emph{Dropping~\eqref{eq:single-instance}:} $\varphi_{3/2}$ satisfies~\textup{(R1)}, \textup{(R2)}, and $\max(1, u) < \varphi_{3/2}(u) < 1 + u$ for all $u > 0$, yet $\varphi_{3/2}(1) = \sqrt{3} \neq \sqrt{2}$.
+  \item \emph{Dropping~\textup{(R3)}:} Let $[4]_T := \{u \in (0,\infty) \setminus E : \exists m, n \in \mathbb{Z}_{\ge 0} \text{ with } T^m(u) = T^n(4)\}$ be the grand $T$-orbit of $4$. The integer shift index $k(u) := n - m \in \mathbb{Z}$ is uniquely well-defined on $[4]_T$, $[4]_T \cap (E \cup \{1/2, 2, 3\}) = \emptyset$, and
+  \begin{equation}\label{eq:unbdd-def}
+    \varphi_{\mathrm{unbdd}}(u) := \begin{cases}
+      2^{2^{k(u)-1}}\sqrt{1 + u^2}, & u \in [4]_T, \\
+      \sqrt{1 + u^2}, & u \in (0, \infty) \setminus [4]_T
+    \end{cases}
+  \end{equation}
+  satisfies~\textup{(R1)}, \textup{(R2)}, and~\eqref{eq:single-instance} and agrees with $\sqrt{1+u^2}$ on all of $E$, yet $\varphi_{\mathrm{unbdd}}(4) = \sqrt{34} \neq \sqrt{17}$.
+  \item \emph{Dropping~\textup{(R2)}:} Setting $\varphi(4) := 9/2$, $\varphi(1/4) := 9/8$, and $\varphi(u) := \sqrt{1 + u^2}$ for $u \notin \{4, 1/4\}$ satisfies~\textup{(R1)}, \eqref{eq:single-instance}, and $\max(1, u) < \varphi(u) < 1 + u$ everywhere, yet violates $\varphi(4) = \sqrt{17}$.
+  \item \emph{Dropping~\textup{(R1)}:} Let $\tilde{T} : (0, 1) \to (0, \infty)$ be the bijection $\tilde{T}(u) := \frac{2u}{1 - u^2}$, and define the backward sequence $u_n := \tilde{T}^{-(n+1)}(5) \in (0, 1)$ for $n \in \mathbb{Z}_{\ge 0}$ (so $u_0 = (\sqrt{26}-1)/5$). Setting $Q_{\mathrm{asym}}(5) := 5/4$, $Q_{\mathrm{asym}}(u_n) := (5/4)^{2^{-(n+1)}}$ for $n \ge 0$, and $Q_{\mathrm{asym}}(x) := 1$ elsewhere defines $\varphi_{\mathrm{asym}}(x) := \sqrt{(1 + x^2)Q_{\mathrm{asym}}(x)}$ satisfying~\textup{(R2)}, \eqref{eq:single-instance}, and the strict triangle inequality $\max(1, x) < \varphi_{\mathrm{asym}}(x) < 1 + x$ for all $x > 0$ (hence~\textup{(R3)}), yet $\varphi_{\mathrm{asym}}(5) = \frac{1}{2}\sqrt{130} \neq \sqrt{26}$.
+\end{enumerate}
+\end{proposition}
+
+Combining Theorem~\ref{thm:classification}(4) with our pre-Pythagorean derivation of right-triangle similarity (Lemma~\ref{lem:similarity}) and the five-point rectangle identity (Proposition~\ref{prop:five-point}) yields an altitude-free, area-free, circle-free, and continuity-free proof of the Pythagorean theorem.
+
+\begin{theorem}[Altitude-free, area-free Pythagorean theorem]\label{thm:pythagoras}
+In any Archimedean Hilbert plane satisfying Playfair's parallel postulate, the right-triangle hypotenuse function $H(a, b)$ satisfies $H(a, b) = b\,\varphi(a/b)$ for all $a, b > 0$, where $\varphi(u) := H(1, u)$ obeys~\textup{(R1)}, \textup{(R2)}, \textup{(R3)}, and~\eqref{eq:single-instance}. Consequently, by Theorem~\ref{thm:classification}(4), every right triangle with legs $a, b > 0$ and hypotenuse $c = H(a, b)$ satisfies $a^2 + b^2 = c^2$.
+\end{theorem}
+
+\begin{remark}[Axiomatic ledger and non-circularity]\label{rem:axioms}
+We assume only Hilbert's planar axioms of Incidence, Order (linear betweenness and plane separation), and Congruence (including segment lay-off, right angles, and SAS triangle congruence)~\cite{Hilbert,Hartshorne}, together with Playfair's parallel postulate and the Archimedean segment-length axiom assigning to each segment $AB$ a real length $|AB| \in (0, \infty)$ invariant under congruence and additive under betweenness ($A - B - C \implies |AC| = |AB| + |BC|$). Recall that in any Hilbert neutral plane (prior to and independent of the parallel postulate), ASA congruence, the exterior-angle inequality (Euclid~I.16), the greater-angle-subtends-greater-side theorem (Euclid~I.19), and the strict triangle inequality $|AC| < |AB| + |BC|$ for non-collinear $A, B, C$ (Euclid~I.20) hold directly from SAS congruence~\cite[Chapter~2]{Hartshorne}. Unlike Banach-space characterizations of inner-product norms~\cite{Amir} or three-dimensional associative functional-equation proofs~\cite{Berrone,Ger}, we never leave the plane, never drop an altitude to any hypotenuse, never use area, circles, or trigonometry, and never assume continuity or monotonicity of $\varphi$ in Theorem~\ref{thm:classification}; indeed, even the pre-Pythagorean SAS similarity law $H(\lambda a, \lambda b) = \lambda H(a, b)$ is proved from scratch in Lemma~\ref{lem:similarity} so that no external geometric theorem is left implicit.
+\end{remark}
+
+\section{Pre-Pythagorean Rectangles and SAS Right-Triangle Similarity}
+
+To keep the geometric deduction completely transparent and free of hidden circularities, we first derive rectangle existence, strict leg-monotonicity, and full SAS right-triangle similarity directly from our planar axioms.
+
+\begin{lemma}[Rectangles and SAS right-triangle similarity]\label{lem:similarity}
+In an Archimedean Hilbert plane satisfying Playfair's parallel postulate:
+\begin{enumerate}
+  \item \emph{Rectangles:} If $\overrightarrow{OX} \perp \overrightarrow{OY}$ at $O$, and $Q \in \overrightarrow{OX}$, $P \in \overrightarrow{OY}$ satisfy $|OQ| = a > 0$ and $|OP| = b > 0$, then the perpendicular to $OX$ at $Q$ and the perpendicular to $OY$ at $P$ are parallel to $OY$ and $OX$, respectively, and intersect at a unique point $A$ forming a rectangle $OQAP$ with four right angles and congruent opposite sides $|QA| = b$ and $|PA| = a$.
+  \item \emph{Well-definedness and strict leg-monotonicity of $H$:} Every right triangle with legs of lengths $a, b > 0$ has the same hypotenuse length $H(a, b) = H(b, a)$, satisfying $\max(a, b) < H(a, b) < a + b$ and $H(a_1, b) < H(a_2, b)$ whenever $0 < a_1 < a_2$.
+  \item \emph{SAS right-triangle similarity:} For all $a, b > 0$ and every real $\lambda > 0$, if $\triangle A_1 C_1 B_1$ and $\triangle A_2 C_2 B_2$ have right angles at $C_1, C_2$ with $|C_1 A_1| = a$, $|C_1 B_1| = b$ and $|C_2 A_2| = \lambda a$, $|C_2 B_2| = \lambda b$, then
+  \[
+    H(\lambda a, \lambda b) = |A_2 B_2| = \lambda\,|A_1 B_1| = \lambda\,H(a, b) \qquad \text{and} \qquad \angle C_1 A_1 B_1 \cong \angle C_2 A_2 B_2.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) In a Hilbert neutral plane, two lines perpendicular to the same line are parallel (by the exterior-angle theorem, Euclid~I.27), so the perpendicular $\ell_Q \perp OX$ at $Q$ satisfies $\ell_Q \parallel OY$, and the perpendicular $m_P \perp OY$ at $P$ satisfies $m_P \parallel OX$. By Playfair's postulate, $\ell_Q$ is the \emph{unique} parallel to $OY$ through $Q$, and $m_P$ is the \emph{unique} parallel to $OX$ through $P$. If $\ell_Q$ and $m_P$ were parallel, then since $OX \parallel m_P$, Playfair's postulate at $Q \in OX \cap \ell_Q$ would force $\ell_Q = OX$, contradicting $\ell_Q \perp OX$. Hence $\ell_Q$ and $m_P$ meet at a unique point $A$. Because $m_P \parallel OX$ and $\ell_Q \perp OX$, Playfair's postulate implies $m_P \perp \ell_Q$ at $A$, so all four interior angles of $OQAP$ are right angles. Along the diagonal $OA$, alternate interior angles across the parallel pairs $OX \parallel PA$ and $OY \parallel QA$ give $\angle QOA \cong \angle PAO$ and $\angle QAO \cong \angle POA$, so $\triangle OQA \cong \triangle APO$ by ASA congruence, yielding $|QA| = |OP| = b$ and $|PA| = |OQ| = a$.
+
+(2) Existence and uniqueness of $H(a, b) = H(b, a)$ follow immediately from SAS congruence at a right angle. In any right triangle $\triangle ACB$ with $\angle ACB = 90^\circ$, $|CA| = a$, $|CB| = b$, parallel lines via Playfair's postulate imply that the interior angles of every triangle sum to two right angles ($180^\circ$); hence $\angle CAB$ and $\angle CBA$ are acute ($< 90^\circ = \angle ACB$), so Euclid~I.19 gives $\max(a, b) < H(a, b)$, while Euclid~I.20 gives $H(a, b) < a + b$. Now suppose $0 < a_1 < a_2$, and mark $A_1, A_2$ on ray $\overrightarrow{CA}$ in strict betweenness order $C - A_1 - A_2$ with $|CA_1| = a_1$ and $|CA_2| = a_2$. Since $\angle B A_1 C < 90^\circ$ is acute in right triangle $\triangle B C A_1$, its supplementary angle $\angle B A_1 A_2 = 180^\circ - \angle B A_1 C > 90^\circ$ in $\triangle B A_1 A_2$ is obtuse, and therefore strictly exceeds the remaining acute angle $\angle B A_2 A_1$. Applying Euclid~I.19 to $\triangle B A_1 A_2$ yields $H(a_1, b) = |B A_1| < |B A_2| = H(a_2, b)$.
+
+(3) We prove rational scaling first by a parallel-grid staircase, and then pass to arbitrary real $\lambda > 0$ by an Archimedean Dedekind squeeze.
+
+\emph{Step~3a (Integer and rational staircase).} Fix $u_0, v_0 > 0$ and an integer $n \ge 1$. On perpendicular rays $\overrightarrow{OX} \perp \overrightarrow{OY}$, mark $X_k \in \overrightarrow{OX}$ with $|OX_k| = k u_0$ and $Y_k \in \overrightarrow{OY}$ with $|OY_k| = k v_0$ for $0 \le k \le n$ ($X_0 = Y_0 = O$, so $|X_{k-1} X_k| = u_0$ and $|Y_{k-1} Y_k| = v_0$). Draw $\ell_k \perp OX$ at $X_k$ and $m_k \perp OY$ at $Y_k$, and put $P_k := \ell_k \cap m_k$ ($0 \le k \le n$) and $M_k := \ell_k \cap m_{k-1}$ ($1 \le k \le n$). By part~(1) applied to the grid rectangles, each step triangle $\triangle P_{k-1} M_k P_k$ ($1 \le k \le n$) is right-angled at $M_k$ with legs $|P_{k-1} M_k| = |X_{k-1} X_k| = u_0$ and $|M_k P_k| = |Y_{k-1} Y_k| = v_0$. By SAS congruence, all $n$ step triangles are congruent, with hypotenuse $|P_{k-1} P_k| = H(u_0, v_0)$ and acute angles $\alpha := \angle M_k P_{k-1} P_k$ and $\beta := \angle M_k P_k P_{k-1}$ satisfying $\alpha + \beta = 90^\circ$.
+
+At each intermediate vertex $P_k$ ($1 \le k \le n - 1$), line $m_k$ separates the half-plane containing $M_k$ and $P_{k-1}$ ($Y_{k-1}$-side) from the half-plane containing $P_{k+1}$ ($Y_{k+1}$-side), while line $\ell_k$ separates $P_{k-1}$ ($X_{k-1}$-side) from $M_{k+1}$ and $P_{k+1}$ ($X_{k+1}$-side). Consequently, the rays $\overrightarrow{P_k P_{k-1}}$, $\overrightarrow{P_k M_k}$, $\overrightarrow{P_k M_{k+1}}$, and $\overrightarrow{P_k P_{k+1}}$ occur in order on one side of the line through $P_k$, and the three adjacent angles sum to
+\[
+  \angle P_{k-1} P_k M_k + \angle M_k P_k M_{k+1} + \angle M_{k+1} P_k P_{k+1} = \beta + 90^\circ + \alpha = 180^\circ.
+\]
+Hence $P_{k-1} - P_k - P_{k+1}$ are collinear in strict betweenness order for every $1 \le k \le n - 1$. By induction, $O = P_0 - P_1 - \cdots - P_n$ all lie on a single ray from $O$, so segment additivity gives $H(n u_0, n v_0) = |O P_n| = \sum_{k=1}^n |P_{k-1} P_k| = n\,H(u_0, v_0)$ and $\angle X_n O P_n = \angle X_1 O P_1 = \alpha$.
+
+Now fix $a, b > 0$ and any positive rational $q = n/m \in \mathbb{Q}^+$ ($n, m \in \mathbb{Z}_{>0}$). Setting $u_0 := a/m$ and $v_0 := b/m$ in the staircase of length $\max(m, n)$ places both $P_m$ (with legs $|O X_m| = a$, $|X_m P_m| = b$ at right angle $X_m$) and $P_n$ (with legs $|O X_n| = qa$, $|X_n P_n| = qb$ at right angle $X_n$) on the same ray $\overrightarrow{O P_1}$, giving $m\,H(qa, qb) = m n\,H(a/m, b/m) = n\,H(a, b)$ and hence $H(qa, qb) = q\,H(a, b)$. Moreover, because $\overrightarrow{O X_m} = \overrightarrow{O X_n}$ and $\overrightarrow{O P_m} = \overrightarrow{O P_n}$ coincide as rays, the two right triangles $\triangle O X_m P_m$ and $\triangle O X_n P_n$ share the exact same acute angle $\angle X_m O P_m = \angle X_n O P_n$.
+
+\emph{Step~3b (Archimedean squeeze to arbitrary real $\lambda > 0$).} Let $a, b > 0$ and $\lambda \in (0, \infty)$. For any positive rationals $q_1, q_2 \in \mathbb{Q}^+$ with $0 < q_1 < \lambda < q_2$, applying strict monotonicity in both legs from part~(2) twice together with rational homogeneity from Step~3a gives
+\[
+  q_1 H(a, b) = H(q_1 a, q_1 b) < H(\lambda a, \lambda b) < H(q_2 a, q_2 b) = q_2 H(a, b).
+\]
+By the Archimedean property of $\mathbb{R}$, taking $q_1 \uparrow \lambda$ and $q_2 \downarrow \lambda$ in $\mathbb{Q}^+$ forces $H(\lambda a, \lambda b) = \lambda\,H(a, b)$.
+
+To prove acute-angle congruence $\angle C_1 A_1 B_1 \cong \angle C_2 A_2 B_2$, realize $\triangle A_1 C_1 B_1$ on $\overrightarrow{OX} \perp \overrightarrow{OY}$ by SAS congruence as $\triangle X_1 O Y_1$ with $X_1 \in \overrightarrow{OX}$, $|O X_1| = a$, and $Y_1 \in \overrightarrow{OY}$, $|O Y_1| = b$ (so $\angle C_1 A_1 B_1 \cong \angle O X_1 Y_1$). For each real $t > 0$, mark $X_t \in \overrightarrow{OX}$ with $|O X_t| = t a$, and let $h_t$ be the unique line through $X_t$ parallel to $X_1 Y_1$ (by Playfair's postulate). Since $X_1 Y_1$ meets $OY$ at $Y_1$, $h_t$ cannot be parallel to $OY$ (again by Playfair at $Y_1$), so $h_t$ meets line $OY$ at a unique point $Y_t^*$. Because $\{h_t\}_{t > 0}$ consists of pairwise parallel lines, parallel projection preserves strict betweenness from $\overrightarrow{OX}$ to $\overrightarrow{OY}$: $0 < t_1 < t_2 \implies O - X_{t_1} - X_{t_2} \implies O - Y_{t_1}^* - Y_{t_2}^*$. Thus $g(t) := |O Y_t^*| > 0$ is strictly increasing in $t \in (0, \infty)$. On the other hand, for every rational $q = n/m \in \mathbb{Q}^+$, let $Y_q \in \overrightarrow{OY}$ satisfy $|O Y_q| = q b$. Comparing $\triangle X_1 O Y_1$ with $\triangle O X_m P_m$ from Step~3a (both right-angled with legs $a$ and $b$) and $\triangle X_q O Y_q$ with $\triangle O X_n P_n$ (both right-angled with legs $qa$ and $qb$), SAS congruence and Step~3a give $\angle O X_q Y_q \cong \angle X_n O P_n = \angle X_m O P_m \cong \angle O X_1 Y_1$. By corresponding angles across transversal $OX$, line $X_q Y_q$ is parallel to $X_1 Y_1$, so Playfair's uniqueness yields $X_q Y_q = h_q$ and $Y_q^* = Y_q$, i.e., $g(q) = q b$ for all $q \in \mathbb{Q}^+$. Squeezing $q_1 b = g(q_1) < g(\lambda) < g(q_2) = q_2 b$ as $q_1 \uparrow \lambda$ and $q_2 \downarrow \lambda$ forces $g(\lambda) = \lambda b$, so $Y_\lambda^* = Y_\lambda$ ($|O Y_\lambda| = \lambda b$). Hence $X_\lambda Y_\lambda = h_\lambda \parallel X_1 Y_1$, and corresponding angles give $\angle C_2 A_2 B_2 \cong \angle O X_\lambda Y_\lambda \cong \angle O X_1 Y_1 \cong \angle C_1 A_1 B_1$.
+\end{proof}
+
+\section{The Five-Point Sub-Unit Rectangle Construction}
+
+Using only Lemma~\ref{lem:similarity}, we now establish the sub-unit functional equation~\eqref{eq:sub-unit-comp}. Notice that no perpendicular is ever dropped to a tilted segment: every line drawn in the construction is horizontal or vertical along the initial right-angle frame $\overrightarrow{OX} \perp \overrightarrow{OY}$, together with three hypotenuses $OA$, $AB$, and $OB$.
+
+\begin{proposition}[Sub-unit composition law]\label{prop:five-point}
+In any Archimedean Hilbert plane satisfying Playfair's parallel postulate, the normalized hypotenuse function $\varphi(u) := H(1, u)$ ($u > 0$) satisfies
+\begin{equation}\label{eq:prop-comp}
+  \varphi(u)\,\varphi(v) = (1 - uv)\,\varphi\!\left(\frac{u + v}{1 - uv}\right) \qquad \text{for all } u, v > 0 \text{ with } uv < 1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix perpendicular rays $\overrightarrow{OX} \perp \overrightarrow{OY}$ at $O$, and let $u, v > 0$ satisfy $uv < 1$, so that $0 < 1 - uv < 1$.
+\begin{enumerate}
+  \item On ray $\overrightarrow{OX}$, mark points $S$ and $Q$ with $|OS| = 1 - uv$ and $|OQ| = 1$. Since $0 < 1 - uv < 1$, segment lay-off gives the strict betweenness order $O - S - Q$ and $|SQ| = |OQ| - |OS| = uv$.
+  \item On ray $\overrightarrow{OY}$, mark points $P$ and $P'$ with $|OP| = u$ and $|OP'| = u + v$. Since $0 < u < u + v$, we have strict betweenness $O - P - P'$ and $|PP'| = v$.
+  \item By Lemma~\ref{lem:similarity}(1), form the rectangle $OQAP$ (right-angled at $O, Q, A, P$ with $|QA| = u$ and $|PA| = 1$) and the rectangle $OSBP'$ (right-angled at $O, S, B, P'$ with $|SB| = u + v$ and $|P'B| = 1 - uv$). Let $\ell_S$ be the line $SB$ ($\ell_S \perp OX$ at $S$, $\ell_S \parallel OY$) and let $m_P$ be the line $PA$ ($m_P \perp OY$ at $P$, $m_P \parallel OX$). As in Lemma~\ref{lem:similarity}(1), $\ell_S$ and $m_P$ intersect orthogonally at a unique point $R$, forming four sub-rectangles inside the grid:
+  \begin{itemize}
+    \item In rectangle $OSRP$, $|SR| = |OP| = u$ and $|PR| = |OS| = 1 - uv$.
+    \item Since $O - S - Q$ and $OY \parallel \ell_S \parallel QA$, parallel projection (Pasch's axiom across the parallel lines) gives strict betweenness $P - R - A$ along $m_P$, so $|RA| = |PA| - |PR| = 1 - (1 - uv) = uv$ and $\angle QAR = \angle QAP = 90^\circ$.
+    \item Symmetrically, since $O - P - P'$ and $OX \parallel m_P \parallel P'B$, parallel projection gives strict betweenness $S - R - B$ along $\ell_S$, so $|RB| = |SB| - |SR| = (u + v) - u = v$ and $\angle BRA = 90^\circ$.
+  \end{itemize}
+  \item Compare right triangle $\triangle OQA$ (right-angled at $Q$, with $|QA| = u$ and $|OQ| = 1$, hypotenuse $|OA| = H(1, u) = \varphi(u)$) and right triangle $\triangle ARB$ (right-angled at $R$, with $|RA| = uv = v\,|QA|$ and $|RB| = v = v\,|OQ|$). Applying Lemma~\ref{lem:similarity}(3) with scale factor $\lambda = v > 0$ yields
+  \begin{equation}\label{eq:AB-sim}
+    |AB| = v\,|OA| = v\,\varphi(u) \qquad \text{and} \qquad \angle RAB \cong \angle QAO.
+  \end{equation}
+  \item We now verify via Hilbert plane separation that $\angle OAB$ is a right angle. Because $O$ and $Q$ both lie on $OX \parallel m_P$, $O$ and $Q$ lie on the same side of line $m_P = PRA$, whereas $O$ and $P$ lie on the same side of line $QA$ ($OY \parallel QA$). Hence ray $\overrightarrow{AO}$ lies strictly in the interior of the right angle $\angle QAR = 90^\circ$, so angle addition gives
+  \[
+    \angle OAR + \angle QAO = \angle QAR = 90^\circ.
+  \]
+  Meanwhile, since $S - R - B$ meets line $m_P$ at $R$, points $S$ and $B$ lie on \emph{opposite} sides of $m_P$; since $O$ and $S$ lie on the same side of $m_P$ ($OX \cap m_P = \emptyset$), $O$ and $B$ lie on opposite sides of $m_P = PRA$. Moreover, since $O - S - Q$ and $OY \parallel SRB \parallel QA$, both $O$ and $B$ lie on the same side of line $QA$ as $R$. Therefore ray $\overrightarrow{AR}$ lies strictly in the interior of $\angle OAB$, and angle addition together with~\eqref{eq:AB-sim} yields
+  \[
+    \angle OAB = \angle OAR + \angle RAB = \angle OAR + \angle QAO = 90^\circ.
+  \]
+  \item Thus $\triangle OAB$ is right-angled at $A$ with legs $|OA| = \varphi(u)$ and $|AB| = v\,\varphi(u)$. Applying homogeneity from Lemma~\ref{lem:similarity}(3) with scale factor $\varphi(u) > 0$ gives its hypotenuse length
+  \[
+    |OB| = H\bigl(\varphi(u),\, v\,\varphi(u)\bigr) = \varphi(u)\,H(1, v) = \varphi(u)\,\varphi(v).
+  \]
+  At the same time, $\triangle OSB$ is right-angled at $S$ with legs $|OS| = 1 - uv > 0$ and $|SB| = u + v > 0$ and the exact same hypotenuse $OB$, so Lemma~\ref{lem:similarity}(3) with scale factor $1 - uv > 0$ gives
+  \[
+    |OB| = H(1 - uv,\, u + v) = (1 - uv)\,H\!\left(1,\, \frac{u + v}{1 - uv}\right) = (1 - uv)\,\varphi\!\left(\frac{u + v}{1 - uv}\right).
+  \]
+  Equating the two expressions for $|OB|$ proves~\eqref{eq:prop-comp}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Dynamical Defect Amplification and the Dyadic Ghost Window}
+
+We now prove Theorem~\ref{thm:classification} purely algebraically, assuming zero regularity on $\varphi : (0, \infty) \to (0, \infty)$, and deduce Theorem~\ref{thm:pythagoras}. Notice first the rational identity for $u \in (0, \infty) \setminus \{1\}$:
+\begin{equation}\label{eq:T-pyth-id}
+  1 + T(u)^2 = 1 + \frac{4u^2}{(1 - u^2)^2} = \frac{(1 - u^2)^2 + 4u^2}{(1 - u^2)^2} = \frac{(1 + u^2)^2}{(1 - u^2)^2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+(1) Suppose $\varphi : (0, \infty) \to (0, \infty)$ satisfies~(R1) and~(R2). For all $u > 0$, condition~(R1) gives
+\[
+  Q(1/u) = \frac{\varphi(1/u)^2}{1 + u^{-2}} = \frac{u^{-2}\varphi(u)^2}{u^{-2}(u^2 + 1)} = Q(u).
+\]
+For $u \in (0, 1)$, we have $T(u) = \frac{2u}{1 - u^2}$; squaring~(R2) gives $\varphi(u)^4 = (1 - u^2)^2 \varphi(T(u))^2$, and dividing by $(1 + u^2)^2$ while applying~\eqref{eq:T-pyth-id} yields
+\[
+  Q(u)^2 = \frac{\varphi(u)^4}{(1 + u^2)^2} = \frac{(1 - u^2)^2}{(1 + u^2)^2}\,\varphi\bigl(T(u)\bigr)^2 = \frac{\varphi(T(u))^2}{1 + T(u)^2} = Q\bigl(T(u)\bigr).
+\]
+For $u \in (1, \infty)$, set $w := 1/u \in (0, 1)$. Since $T(w) = \frac{2/u}{1 - u^{-2}} = \frac{2u}{u^2 - 1} = T(u)$ and $Q(u) = Q(w)$, the $(0, 1)$ case gives $Q(u)^2 = Q(w)^2 = Q(T(w)) = Q(T(u))$. Conversely, if $Q(1/u) = Q(u)$ for all $u > 0$ and $Q(T(u)) = Q(u)^2$ for all $u \neq 1$, then $\varphi(u) = \sqrt{(1 + u^2)Q(u)}$ satisfies $\varphi(1/u) = \sqrt{(1 + u^{-2})Q(u)} = u^{-1}\varphi(u)$, and for $u \in (0, 1)$, identity~\eqref{eq:T-pyth-id} gives
+\[
+  (1 - u^2)\,\varphi\bigl(T(u)\bigr) = (1 - u^2)\sqrt{\bigl(1 + T(u)^2\bigr)Q(u)^2} = (1 + u^2)Q(u) = \varphi(u)^2,
+\]
+recovering~(R1) and~(R2). Finally, writing $Q(x) - 1 = \Delta(x)/(1 + x^2)$ in $Q(T(u)) - 1 = \bigl(Q(u) + 1\bigr)\bigl(Q(u) - 1\bigr)$ gives
+\[
+  \frac{\Delta(T(u))}{1 + T(u)^2} = \frac{\varphi(u)^2 + 1 + u^2}{1 + u^2}\cdot\frac{\Delta(u)}{1 + u^2},
+\]
+which rearranges to the additive defect amplification formula in~\eqref{eq:Q-squaring}.
+
+(2) Assume~(R1)--(R3) with $0 < \varepsilon \le Q(v) \le M < \infty$ for all $v > 0$. Recall Bernoulli's inequality $(1 + \delta)^N \ge 1 + N\delta$ for all real $\delta \ge -1$ and integers $N \ge 1$ (proved immediately by induction on $N$, since $(1 + \delta)^{N+1} \ge (1 + N\delta)(1 + \delta) = 1 + (N+1)\delta + N\delta^2 \ge 1 + (N+1)\delta$).
+\begin{itemize}
+  \item \emph{Outside $E$:} If $u \in (0, \infty) \setminus E$, then $T^n(u)$ is defined and $\neq 1$ for every integer $n \ge 0$. Iterating $Q(T(x)) = Q(x)^2$ gives $\varepsilon \le Q(T^n(u)) = Q(u)^{2^n} \le M$ for all $n \ge 1$. If $Q(u) > 1$, put $\delta := Q(u) - 1 > 0$; choosing $n \ge 1$ with $2^n > M/\delta$ gives $Q(T^n(u)) = (1 + \delta)^{2^n} \ge 1 + 2^n\delta > M$, a contradiction. If $0 < Q(u) < 1$, put $\delta := Q(u)^{-1} - 1 > 0$; choosing $n \ge 1$ with $2^n > (\varepsilon^{-1})/\delta$ gives $Q(T^n(u))^{-1} = (1 + \delta)^{2^n} \ge 1 + 2^n\delta > \varepsilon^{-1}$, contradicting $Q(T^n(u)) \ge \varepsilon$. Hence $Q(u) = 1$, i.e., $\varphi(u) = \sqrt{1 + u^2}$, for all $u \notin E$.
+  \item \emph{On $E$:} Put $\alpha := Q(1) = \frac{1}{2}\varphi(1)^2 \in (0, \infty)$. For $u \in E_k$ ($k \ge 0$), $T^j(u) \neq 1$ for $0 \le j < k$ and $T^k(u) = 1$, so $Q(u)^{2^k} = Q(T^k(u)) = Q(1) = \alpha$. Since $Q(u) > 0$, taking the unique positive real $2^k$-th root gives $Q(u) = \alpha^{2^{-k}}$ and $\varphi(u) = \alpha^{2^{-(k+1)}}\sqrt{1 + u^2}$.
+  \item \emph{Verification of $\varphi_\alpha$:} Conversely, for every $\alpha > 0$, $Q_\alpha(u) := \varphi_\alpha(u)^2/(1 + u^2)$ satisfies $\min(1, \alpha) \le Q_\alpha(u) \le \max(1, \alpha)$ (so~(R3) holds), $Q_\alpha(1/u) = Q_\alpha(u)$ (since $T(1/u) = T(u)$ implies $u \in E_k \iff 1/u \in E_k$), and $Q_\alpha(T(u)) = Q_\alpha(u)^2$ for all $u \neq 1$ (since $u \notin E \implies T(u) \notin E$ and $1 = 1^2$, whereas $u \in E_k$ for $k \ge 1$ implies $T(u) \in E_{k-1}$ and $\alpha^{2^{-(k-1)}} = (\alpha^{2^{-k}})^2$).
+\end{itemize}
+
+To prove $\mathbb{Q}^+ \cap E = \{1\}$, let $x = p/q \in \mathbb{Q}^+ \setminus \{1\}$ be written in lowest terms ($p, q \in \mathbb{Z}_{>0}$, $\gcd(p, q) = 1$, $p \neq q$).
+\begin{itemize}
+  \item Suppose $p$ and $q$ have \emph{opposite parity} ($p \not\equiv q \pmod{2}$). Set $P := 2pq$ (even) and $Q_1 := |q^2 - p^2|$ (odd). Any prime $r$ dividing $\gcd(P, Q_1)$ cannot be $2$ because $Q_1$ is odd, so $r \mid pq$, whence $r \mid p$ or $r \mid q$; since $r \mid (q^2 - p^2)$, $r$ divides both $p$ and $q$, contradicting $\gcd(p, q) = 1$. Thus $\gcd(P, Q_1) = 1$, which means $T(p/q) = P/Q_1$ is \emph{already in lowest terms}, again has opposite-parity numerator and denominator (in particular $P \neq Q_1$, so $T(p/q) \neq 1$), and obeys the sum-of-squares squaring invariant
+  \begin{equation}\label{eq:coprime-sos}
+    P^2 + Q_1^2 = 4p^2 q^2 + (q^2 - p^2)^2 = (p^2 + q^2)^2.
+  \end{equation}
+  \item If instead $p$ and $q$ are \emph{both odd} ($p \neq q$), then $q^2 - p^2 = (q - p)(q + p)$ is the product of two even integers one of which is divisible by $4$, so $8 \mid (q^2 - p^2)$. Writing $T(p/q) = \frac{pq}{|q^2 - p^2|/2}$, the numerator $pq$ is odd while the denominator $|q^2 - p^2|/2$ is divisible by $4$ (even). Canceling $\gcd\bigl(pq, |q^2 - p^2|/2\bigr)$ (which is odd) reduces $T(p/q)$ in lowest terms to a fraction with odd numerator and even denominator (hence $\neq 1$), bringing us permanently into the opposite-parity invariant class.
+\end{itemize}
+By induction, $T^n(x) \neq 1$ for every $n \ge 0$ and every $x \in \mathbb{Q}^+ \setminus \{1\}$, so $\mathbb{Q}^+ \cap E = \{1\}$.
+
+(3) Outside $E$, $\varphi_\alpha(u) = \sqrt{1 + u^2}$ always satisfies $\max(1, u) < \sqrt{1 + u^2} < 1 + u$. On $E_k$ ($k \ge 0$), squaring $\max(1, u) < \alpha^{2^{-(k+1)}}\sqrt{1 + u^2} < 1 + u$, dividing by $1 + u^2$, and raising to the $2^k$-th power gives the equivalent two-sided condition
+\begin{equation}\label{eq:alpha-window}
+  \left(\frac{\max(1, u)^2}{1 + u^2}\right)^{2^k} < \alpha < \left(\frac{(1 + u)^2}{1 + u^2}\right)^{2^k} = \left(1 + \frac{2u}{1 + u^2}\right)^{2^k} \qquad \forall k \ge 0,\; \forall u \in E_k.
+\end{equation}
+At $k = 0$ ($E_0 = \{1\}$), condition~\eqref{eq:alpha-window} reads $1/2 < \alpha < 2$, so $\alpha < 2$ is necessary.
+
+\emph{Sufficiency of $1 \le \alpha < 2$:} If $1 \le \alpha < 2$, the left inequality of~\eqref{eq:alpha-window} holds automatically for all $k \ge 0$ and $u \in E_k$ because $\max(1, u)^2 < 1 + u^2$ implies $(\max(1, u)^2/(1 + u^2))^{2^k} < 1 \le \alpha$. For the right inequality, we prove by induction on $k \ge 0$ that
+\begin{equation}\label{eq:2u-lower}
+  \frac{2u}{1 + u^2} \ge 2^{-k} \qquad \forall u \in E_k.
+\end{equation}
+For $k = 0$ ($u = 1$), $\frac{2}{1 + 1} = 1 = 2^0$. Suppose~\eqref{eq:2u-lower} holds at level $k$, and let $u \in E_{k+1}$, so $y := T(u) = \frac{2u}{|1 - u^2|} \in E_k$ satisfies $\frac{2y}{1 + y^2} \ge 2^{-k}$ and $u \neq 1$. Using~\eqref{eq:T-pyth-id} and $|1 - u^2| < 1 + u^2$, we compute
+\begin{equation}\label{eq:2y-doubling}
+  2^{-k} \le \frac{2y}{1 + y^2} = \frac{4u/|1 - u^2|}{(1 + u^2)^2/(1 - u^2)^2} = \frac{4u|1 - u^2|}{(1 + u^2)^2} < 2\cdot\frac{2u}{1 + u^2},
+\end{equation}
+whence $\frac{2u}{1 + u^2} > 2^{-(k+1)}$, completing the induction. Applying Bernoulli's inequality to~\eqref{eq:2u-lower} gives
+\[
+  \left(1 + \frac{2u}{1 + u^2}\right)^{2^k} \ge 1 + 2^k \cdot 2^{-k} = 2 > \alpha \qquad \forall k \ge 0,\; \forall u \in E_k.
+\]
+
+\emph{Failure for $0 < \alpha < 1$:} Define a sequence $(w_k)_{k \ge 0}$ recursively by $w_0 := 1$ and $w_{k+1} := \frac{\sqrt{1 + w_k^2} - 1}{w_k}$ for $k \ge 0$. Since $1 < \sqrt{1 + w^2} < 1 + w$ for all $w > 0$, each $w_{k+1} \in (0, 1)$, and direct algebra gives
+\[
+  1 - w_{k+1}^2 = 1 - \frac{2 + w_k^2 - 2\sqrt{1 + w_k^2}}{w_k^2} = \frac{2(\sqrt{1 + w_k^2} - 1)}{w_k^2} = \frac{2 w_{k+1}}{w_k},
+\]
+so $T(w_{k+1}) = \frac{2 w_{k+1}}{1 - w_{k+1}^2} = w_k$; thus $w_k \in E_k$ for all $k \ge 0$. Moreover, $(1 + \frac{1}{2}w^2)^2 = 1 + w^2 + \frac{1}{4}w^4 > 1 + w^2$ implies $\sqrt{1 + w_k^2} < 1 + \frac{1}{2}w_k^2$, so $w_{k+1} < \frac{1}{2}w_k$, giving $0 < w_k \le 2^{-k}$ for all $k \ge 0$. For $k \ge 1$, we have $w_k < 1$ and $-w_k^2 \ge -4^{-k} > -1$, so $\max(1, w_k)^2/(1 + w_k^2) = (1 + w_k^2)^{-1} > 1 - w_k^2$ (since $1 > 1 - w_k^4$) and Bernoulli's inequality yields
+\[
+  \left(\frac{\max(1, w_k)^2}{1 + w_k^2}\right)^{2^k} > (1 - w_k^2)^{2^k} \ge 1 - 2^k w_k^2 \ge 1 - 2^{-k}.
+\]
+Whenever $0 < \alpha < 1$, choosing $k \ge 1$ large enough that $2^{-k} \le 1 - \alpha$ gives $\alpha \le 1 - 2^{-k} < (\max(1, w_k)^2/(1 + w_k^2))^{2^k}$, violating the left inequality of~\eqref{eq:alpha-window} at $u = w_k \in E_k$.
+
+(4) Suppose $\varphi$ satisfies~(R1)--(R3) and~\eqref{eq:single-instance}. By part~(2), $\varphi = \varphi_\alpha$ for some $\alpha > 0$, and $1/2, 3 \in \mathbb{Q}^+ \setminus \{1\}$ lie outside $E$. Therefore $\varphi_\alpha(1) = \sqrt{2\alpha}$, $\varphi_\alpha(1/2) = \sqrt{1 + 1/4} = \frac{1}{2}\sqrt{5}$, and $\varphi_\alpha(3) = \sqrt{10}$. Substituting these into $\varphi(1)\varphi(1/2) = \frac{1}{2}\varphi(3)$ gives
+\[
+  \sqrt{2\alpha}\cdot\frac{\sqrt{5}}{2} = \frac{\sqrt{10}}{2} \quad \Longrightarrow \quad \sqrt{10\alpha} = \sqrt{10} \quad \Longrightarrow \quad \alpha = 1,
+\]
+forcing $\varphi(u) = \varphi_1(u) = \sqrt{1 + u^2}$ for all $u > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pythagoras}]
+By Lemma~\ref{lem:similarity}(2)--(3), $H(a, b) = b\,H(a/b, 1) = b\,H(1, a/b) = b\,\varphi(a/b)$ for all $a, b > 0$, where $\varphi(u) := H(1, u)$ satisfies~(R1) ($\varphi(1/u) = H(1, 1/u) = u^{-1} H(u, 1) = u^{-1}\varphi(u)$) and $\max(1, u) < \varphi(u) < 1 + u$ (so~(R3) holds with $\varepsilon = 1/2, M = 2$). By Proposition~\ref{prop:five-point}, equation~\eqref{eq:prop-comp} holds whenever $u, v > 0$ and $uv < 1$. Specializing~\eqref{eq:prop-comp} to $v = u \in (0, 1)$ gives~(R2), and specializing~\eqref{eq:prop-comp} to $(u, v) = (1, 1/2)$ (where $uv = 1/2 < 1$ and $\frac{1 + 1/2}{1 - 1/2} = 3$) gives~\eqref{eq:single-instance}. Theorem~\ref{thm:classification}(4) therefore yields $\varphi(u) = \sqrt{1 + u^2}$ for all $u > 0$, whence $c = H(a, b) = b\sqrt{1 + (a/b)^2} = \sqrt{a^2 + b^2}$, i.e., $a^2 + b^2 = c^2$.
+\end{proof}
+
+\section{Choice-Free Sharpness and Mutual Independence}
+
+\begin{proof}[Proof of Proposition~\ref{prop:independence}]
+(1) Since $\alpha = 3/2 \in [1, 2)$, Theorem~\ref{thm:classification}(2)--(3) shows that $\varphi_{3/2}$ satisfies~(R1), (R2), and $\max(1, u) < \varphi_{3/2}(u) < 1 + u$ everywhere, while $\varphi_{3/2}(1) = \sqrt{2\cdot(3/2)} = \sqrt{3} \neq \sqrt{2}$.
+
+(2) Consider $x_0 = 4 = 4/1$, which has opposite-parity coprime numerator and denominator with $4^2 + 1^2 = 17$. By induction on $n \ge 0$ using~\eqref{eq:coprime-sos}, $T^n(4) = p_n/q_n$ in lowest terms satisfies $p_n^2 + q_n^2 = 17^{2^n}$ for every $n \ge 0$ (and $T^n(4) \neq 1$, so $4 \notin E$). In particular, if $T^{n_1}(4) = T^{n_2}(4)$, then $17^{2^{n_1}} = 17^{2^{n_2}}$, forcing $n_1 = n_2$. Now let $u \in [4]_T$, and suppose $T^{m_1}(u) = T^{n_1}(4)$ and $T^{m_2}(u) = T^{n_2}(4)$ with $0 \le m_1 \le m_2$. Applying $T^{m_2 - m_1}$ to the first equality gives
+\[
+  T^{n_2}(4) = T^{m_2}(u) = T^{m_2 - m_1}\bigl(T^{m_1}(u)\bigr) = T^{m_2 - m_1 + n_1}(4),
+\]
+so injectivity of $n \mapsto T^n(4)$ forces $n_2 = m_2 - m_1 + n_1$, i.e., $n_1 - m_1 = n_2 - m_2$. Thus the shift index $k(u) := n - m \in \mathbb{Z}$ is uniquely well-defined on $[4]_T$ in pure $\mathrm{ZF}$.
+
+Let us verify the properties of $\varphi_{\mathrm{unbdd}}$ in~\eqref{eq:unbdd-def}, whose quotient $Q_{\mathrm{unbdd}}(u) = \varphi_{\mathrm{unbdd}}(u)^2/(1 + u^2)$ equals $2^{2^{k(u)}}$ on $[4]_T$ and $1$ elsewhere:
+\begin{itemize}
+  \item Since $T(1/u) = T(u)$ for all $u \neq 1$ (and for $u = 4$, $T^1(1/4) = T^1(4)$ gives $k(1/4) = 1 - 1 = 0 = k(4)$), we have $u \in [4]_T \iff 1/u \in [4]_T$ with $k(1/u) = k(u)$, so $Q_{\mathrm{unbdd}}(1/u) = Q_{\mathrm{unbdd}}(u)$.
+  \item For $u \neq 1$, $u \in [4]_T \iff T(u) \in [4]_T$, and $T^m(u) = T^n(4)$ with $m \ge 1$ reads $T^{m-1}(T(u)) = T^n(4)$ (while for $m = 0$, $u = T^n(4) \implies T^0(T(u)) = T^{n+1}(4)$), so $k(T(u)) = k(u) + 1$ in all cases. Hence $Q_{\mathrm{unbdd}}(T(u)) = 2^{2^{k(u)+1}} = (2^{2^{k(u)}})^2 = Q_{\mathrm{unbdd}}(u)^2$ on $[4]_T$ (and $1 = 1^2$ outside $[4]_T$). By Theorem~\ref{thm:classification}(1), $\varphi_{\mathrm{unbdd}}$ satisfies~(R1) and~(R2).
+  \item By definition $[4]_T \cap E = \emptyset$. For $x \in \{1/2, 2, 3\}$, direct calculation gives $T(1/2) = T(2) = 4/3$ and $T(3) = 3/4$, so $T^2(x) = 24/7$ with $24^2 + 7^2 = 625 = 5^{2^2}$; by~\eqref{eq:coprime-sos}, $T^r(x)$ ($r \ge 2$) has coprime numerator and denominator satisfying $p^2 + q^2 = 5^{2^r}$, which by unique prime factorization in $\mathbb{Z}$ never equals $17^{2^n}$. Thus $\{1, 1/2, 2, 3\} \cap [4]_T = \emptyset$, so~\eqref{eq:single-instance} holds, while $k(4) = 0$ gives $Q_{\mathrm{unbdd}}(4) = 2$ and $\varphi_{\mathrm{unbdd}}(4) = \sqrt{34} \neq \sqrt{17}$ (with $Q_{\mathrm{unbdd}}(T^n(4)) = 2^{2^n} \to \infty$, violating~(R3)).
+\end{itemize}
+
+(3) For $\varphi(4) = 9/2$, $\varphi(1/4) = 9/8$, and $\varphi(u) = \sqrt{1 + u^2}$ otherwise,~(R1) holds at $\{4, 1/4\}$ because $(1/4)^{-1}\varphi(1/4) = 4\cdot\frac{9}{8} = \frac{9}{2} = \varphi(4)$,~\eqref{eq:single-instance} holds because $\{1, 1/2, 3\} \cap \{4, 1/4\} = \emptyset$, and $\max(1, u) < \varphi(u) < 1 + u$ holds because $4 < \frac{9}{2} < 5$ and $1 < \frac{9}{8} < \frac{5}{4}$.
+
+(4) The map $\tilde{T} : (0, 1) \to (0, \infty)$, $\tilde{T}(u) = \frac{2u}{1 - u^2}$, is a bijection with explicit inverse $\tilde{T}^{-1}(v) = \frac{\sqrt{1 + v^2} - 1}{v} \in (0, 1)$ for all $v > 0$: indeed, $v u^2 + 2u - v = 0$ has discriminant $4(1 + v^2)$ and unique positive root $\frac{\sqrt{1 + v^2} - 1}{v}$, which lies in $(0, 1)$ since $1 < \sqrt{1 + v^2} < 1 + v$. Moreover, as shown in Step~3 of the proof of Theorem~\ref{thm:classification}, $\tilde{T}^{-1}(v) < \frac{1}{2}v$ for all $v > 0$ (since $\sqrt{1 + v^2} < 1 + \frac{1}{2}v^2$). Defining $u_n := \tilde{T}^{-(n+1)}(5) \in (0, 1)$ for $n \ge 0$, we have $u_0 = \frac{\sqrt{26} - 1}{5} > \frac{5 - 1}{5} = \frac{4}{5} > \frac{1}{2}$ and $0 < \cdots < u_2 < u_1 < \frac{1}{2}u_0 < \frac{1}{2} < \frac{4}{5} < u_0 < 1 < 5$. Hence the elements $5, u_0, u_1, u_2, \ldots$ are pairwise distinct and disjoint from $\{1, 1/2, 3\}$, so $Q_{\mathrm{asym}}$ is well-defined and $\varphi_{\mathrm{asym}}$ satisfies~\eqref{eq:single-instance}.
+
+To verify~(R2), note that for every $u \in (0, 1)$, $\tilde{T}(u) = T(u)$, so by~\eqref{eq:T-pyth-id}, $\varphi_{\mathrm{asym}}(u)^2 = (1 - u^2)\varphi_{\mathrm{asym}}(\tilde{T}(u))$ is equivalent to $Q_{\mathrm{asym}}(\tilde{T}(u)) = Q_{\mathrm{asym}}(u)^2$ on $(0, 1)$: at $u = u_0 \in (0, 1)$ we have $\tilde{T}(u_0) = 5$ and $Q_{\mathrm{asym}}(5) = 5/4 = ((5/4)^{1/2})^2 = Q_{\mathrm{asym}}(u_0)^2$; at $u = u_{n+1} \in (0, 1)$ ($n \ge 0$) we have $\tilde{T}(u_{n+1}) = u_n$ and $Q_{\mathrm{asym}}(u_n) = (5/4)^{2^{-(n+1)}} = Q_{\mathrm{asym}}(u_{n+1})^2$; and for $u \in (0, 1) \setminus \{u_0, u_1, \ldots\}$, injectivity of $\tilde{T}$ on $(0, 1)$ implies $\tilde{T}(u) \notin \{5, u_0, u_1, \ldots\}$ (the $\tilde{T}$-image of $\{u_0, u_1, \ldots\}$), so $Q_{\mathrm{asym}}(\tilde{T}(u)) = 1 = 1^2 = Q_{\mathrm{asym}}(u)^2$. Because $5 \notin (0, 1)$, condition~(R2) never evaluates $\tilde{T}$ at $5$.
+
+Finally, we check $\max(1, x) < \varphi_{\mathrm{asym}}(x) < 1 + x$ for all $x > 0$. Since $Q_{\mathrm{asym}}(x) \ge 1$ everywhere, $\varphi_{\mathrm{asym}}(x) \ge \sqrt{1 + x^2} > \max(1, x)$ for all $x > 0$. For the upper bound, at $x = 5$ we have $\varphi_{\mathrm{asym}}(5)^2 = 26\cdot\frac{5}{4} = \frac{65}{2} < 36 = (1 + 5)^2$, so $\varphi_{\mathrm{asym}}(5) = \frac{1}{2}\sqrt{130} < 6 = 1 + 5$; while at $x = u_n$ ($n \ge 0$), iterating $\frac{2\,\tilde{T}(u)}{1 + \tilde{T}(u)^2} < 2\cdot\frac{2u}{1 + u^2}$ from~\eqref{eq:2y-doubling} $n + 1$ times from $u_n$ up to $\tilde{T}^{n+1}(u_n) = 5$ gives $\frac{2 u_n}{1 + u_n^2} > 2^{-(n+1)}\frac{2\cdot 5}{1 + 5^2} = \frac{5}{13}\,2^{-(n+1)}$, whence Bernoulli's inequality yields
+\[
+  \left(\frac{(1 + u_n)^2}{1 + u_n^2}\right)^{2^{n+1}} = \left(1 + \frac{2 u_n}{1 + u_n^2}\right)^{2^{n+1}} \ge 1 + 2^{n+1}\cdot\frac{5}{13}\,2^{-(n+1)} = \frac{18}{13} > \frac{5}{4},
+\]
+so $Q_{\mathrm{asym}}(u_n) = (5/4)^{2^{-(n+1)}} < (1 + u_n)^2/(1 + u_n^2)$, i.e., $\varphi_{\mathrm{asym}}(u_n) < 1 + u_n$.
+Thus~(R2), (R3),~\eqref{eq:single-instance}, and the strict triangle inequality hold everywhere on $(0, \infty)$. On the other hand, $1/5 \neq 5$, $1/5 < 1/2 < u_0$, and $1/5 \neq u_n$ for all $n \ge 1$ (because $\tilde{T}^n(1/5) \in \mathbb{Q}^+$, whereas $\tilde{T}^n(u_n) = u_0 = (\sqrt{26}-1)/5 \notin \mathbb{Q}^+$ as $26$ is not an integer square), so $Q_{\mathrm{asym}}(1/5) = 1 \neq 5/4 = Q_{\mathrm{asym}}(5)$, violating both~(R1) and $\varphi(5) = \sqrt{26}$.
+\end{proof}
+
+\begin{remark}[Ancillary verification]\label{rem:ancillary}
+All proofs in this article are self-contained pen-and-paper deductions. The standalone Python~3 script \code{anc/verify.py} (standard library only), archived at \href{https://doi.org/10.5281/zenodo.24940754}{\nolinkurl{doi:10.5281/zenodo.24940754}} and \url{https://github.com/tommac/boole-chebyshev-pythagoras}, independently verifies the algebraic and defect-amplification identities~\eqref{eq:Q-squaring} and~\eqref{eq:T-pyth-id}, the coprime parity and sum-of-squares invariants~\eqref{eq:coprime-sos}, the $[1, 2)$ dyadic ghost triangle-inequality window~\eqref{eq:alpha-window}, and all four sharpness constructions of Proposition~\ref{prop:independence}.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Amir}
+D.~Amir, \emph{Characterizations of Inner Product Spaces}, Oper. Theory Adv. Appl., vol.~20, Birkh\"auser, Basel, 1986, \href{https://doi.org/10.1007/978-3-0348-5487-0}{\nolinkurl{doi:10.1007/978-3-0348-5487-0}}.
+
+\bibitem{Berrone}
+L.~R. Berrone, The associativity of the Pythagorean law, \emph{Amer. Math. Monthly} \textbf{116} (2009), no.~10, 936--939, \href{https://doi.org/10.4169/000298909X477078}{\nolinkurl{doi:10.4169/000298909X477078}}.
+
+\bibitem{Boole}
+G.~Boole, On the comparison of transcendents, with certain applications to the theory of definite integrals, \emph{Philos. Trans. Roy. Soc. London} \textbf{147} (1857), 745--803, \href{https://doi.org/10.1098/rstl.1857.0037}{\nolinkurl{doi:10.1098/rstl.1857.0037}}.
+
+\bibitem{Ger}
+R.~Ger, Abstract Pythagorean theorem and corresponding functional equations, \emph{Tatra Mt. Math. Publ.} \textbf{55} (2013), 1--12, \href{https://doi.org/10.2478/tmmp-2013-0020}{\nolinkurl{doi:10.2478/tmmp-2013-0020}}.
+
+\bibitem{Hartshorne}
+R.~Hartshorne, \emph{Geometry: Euclid and Beyond}, Undergrad. Texts Math., Springer, New York, 2000, \href{https://doi.org/10.1007/978-0-387-22676-7}{\nolinkurl{doi:10.1007/978-0-387-22676-7}}.
+
+\bibitem{Hilbert}
+D.~Hilbert, \emph{Foundations of Geometry}, 2nd English ed., Open Court, La Salle, IL, 1971.
+
+\bibitem{JacksonJohnson}
+N.~Jackson and C.~Johnson, Five or ten new proofs of the Pythagorean theorem, \emph{Amer. Math. Monthly} \textbf{131} (2024), no.~9, 739--752, \href{https://doi.org/10.1080/00029890.2024.2370240}{\nolinkurl{doi:10.1080/00029890.2024.2370240}}.
+
+\bibitem{Loomis}
+E.~S. Loomis, \emph{The Pythagorean Proposition}, 2nd ed., National Council of Teachers of Mathematics, Washington, DC, 1968.
+
+\bibitem{Zimba}
+J.~Zimba, On the possibility of trigonometric proofs of the Pythagorean theorem, \emph{Forum Geom.} \textbf{9} (2009), 275--278.
+
+\end{thebibliography}
+
+\end{document}
