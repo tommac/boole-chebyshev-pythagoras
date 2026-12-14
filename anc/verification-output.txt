@@ -1,6 +1,6 @@
 $ python3 anc/verify.py
-[PASS] 1. Exact rational composition, Boole-Chebyshev squaring, and defect amplification verified.
-[PASS] 2. Rational coprime parity invariance and single-instance ghost elimination verified.
-[PASS] 3. Exact strict triangle-inequality window alpha in [1, 2) verified across E_0..E_10.
-[PASS] 4. All Choice-free (ZF) independence counterexamples verified.
+[PASS] 1. Symbolic polynomial identities in Q[u,v,Phi_u] and linear ghost elimination in Q[alpha] verified.
+[PASS] 2. Exhaustive coprime parity transition (1<=p,q<=25) and SOS squaring orbits verified.
+[PASS] 3. Finite preimage levels E_0..E_10 (2047 points) and analytical Bernoulli lower bounds checked.
+[PASS] 4. Exact Q(sqrt(26)) preimage, 2-step (0,1)-exit of 1/5, and finite ZF witness checks verified.
 ALL CHECKS PASSED.
