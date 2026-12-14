@@ -1,6 +1,7 @@
 $ python3 anc/verify.py
-[PASS] 1. Symbolic polynomial identities in Q[u,v,Phi_u] and linear ghost elimination in Q[alpha] verified.
-[PASS] 2. Exhaustive coprime parity transition (1<=p,q<=25) and SOS squaring orbits verified.
-[PASS] 3. Finite preimage levels E_0..E_10 (2047 points) and analytical Bernoulli lower bounds checked.
-[PASS] 4. Exact Q(sqrt(26)) preimage, 2-step (0,1)-exit of 1/5, and finite ZF witness checks verified.
+Runtime: Python 3.14.6 (macOS-26.7.3-arm64-arm-64bit-Mach-O)
+[PASS] 1. Symbolic polynomial identities (half-Boole conjugacy, signed Chebyshev lift, conditional defect, Q(1/2)=Q(3) normalization) verified.
+[PASS] 2. Coprime parity transitions (398 pairs, 1<=p,q<=25, p!=q) and SOS squaring orbits verified.
+[PASS] 3. Floating-point preimage tree E_0..E_10 (2,047 distinct points, parent & reciprocal consistency) checked.
+[PASS] 4. Exact Q/Q(sqrt(26)), 15-step floating-point backward, and all 4 negative-direction ZF witness checks verified.
 ALL CHECKS PASSED.
